@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-072521-15AD-WangEvenHypercubeDisorderFreeLocalization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every even integer $d\\ge 4$, let $I_d=\\{0,\\ldots,d-1\\}$ and take the vertices of the $d$-dimensional hypercube to be the subsets of $I_d$. In the all-$+1$ spin sector, use the Grover coin with phase coupling $\\phi_\\sigma=\\pi|\\sigma|/d$ at vertex $\\sigma$.\n\nWrite $v(\\sigma,j)\\in\\mathbb{C}$ for the amplitude at vertex $\\sigma$ in coin direction $j$. For an output vertex $\\tau$ and direction $k$, set $\\sigma=\\tau\\triangle\\{k\\}$, where $\\triangle$ denotes symmetric difference. The reduced step is\n\n\\[(W_d v)(\\tau,k)=e^{-i\\pi|\\sigma|/d}\\left(\\frac{2}{d}\\sum_{j\\in I_d}v(\\sigma,j)-v(\\sigma,k)\\right).\\]\n\nShow that there exists a nonzero amplitude array $v$ with $W_d v=v$ such that the position weights\n\n\\[p_v(\\tau)=\\sum_{k\\in I_d}|v(\\tau,k)|^2.\\]\n\nare unequal at some two vertices. Normalizing $v$ divides all these weights by $\\|v\\|^2$ and gives a non-uniform position distribution.",
+          "title": "Wang’s Conjecture 4.1 on disorder-free localization in even-dimensional hypercubes",
+          "value": "A fixed state with unequal position weights exhibits disorder-free localization in the specified spin sector. The conjecture asks whether this mechanism extends from the explicit small-dimensional examples to every even dimension at least four."
+        },
+        "zh": {
+          "statement": "对每个满足 $d\\ge 4$ 的偶整数，令 $I_d=\\{0,\\ldots,d-1\\}$，以 $I_d$ 的各个子集作为 $d$ 维超立方体的顶点。在自旋全为 $+1$ 的扇区，取 Grover 币算子，并在顶点 $\\sigma$ 处取相位耦合 $\\phi_\\sigma=\\pi|\\sigma|/d$。\n\n记 $v(\\sigma,j)\\in\\mathbb{C}$ 为顶点 $\\sigma$ 处币方向 $j$ 的振幅。对输出顶点 $\\tau$ 和方向 $k$，令 $\\sigma=\\tau\\triangle\\{k\\}$，其中 $\\triangle$ 表示对称差。约化演化的一步为\n\n\\[(W_d v)(\\tau,k)=e^{-i\\pi|\\sigma|/d}\\left(\\frac{2}{d}\\sum_{j\\in I_d}v(\\sigma,j)-v(\\sigma,k)\\right).\\]\n\n证明存在非零振幅数组 $v$ 满足 $W_d v=v$，且位置权重\n\n\\[p_v(\\tau)=\\sum_{k\\in I_d}|v(\\tau,k)|^2.\\]\n\n在某两个顶点处取值不同。归一化 $v$ 将所有权重同除以 $\\|v\\|^2$，得到非均匀的位置分布。",
+          "title": "Wang 猜想 4.1：偶数维超立方体上的无无序局域化",
+          "value": "具有不等位置权重的不动态在指定自旋扇区中给出无无序局域化。这个猜想检验这种机制能否从低维显式例子推广到所有至少为四的偶数维。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ce Wang"
+        ],
+        "locator": "§4.1, Conjecture 4.1, p. 13, fixed-point formulation in the second sentence. Proposition 4.3, equation (4.4), and Corollary 4.4, p. 11. Grover coin and coupling, p. 12.",
+        "path": "README.md",
+        "prior_credit": "Ce Wang gives the d = 4 and d = 6 cases in Propositions 4.5 and 4.6. TrureTuring’s pinned theorem SpinCoupledEvenHypercubeGroverFixedPoint.result establishes the full quantified fixed-point statement. Corollary 4.4 of Wang’s paper derives disorder-free localization from this statement at each such dimension.",
+        "revision": "831c54fb33485c4c6197ad9ae0f13c1858ee77a8",
+        "sha256": "a8ae020c0411218f99dc0dd6253d5521b65679881ff443d0ab9b49ec9fee39f7"
+      },
+      "state": "preparing",
+      "target_digest": "5a480c22d15a6c7d54768a8a25d59fb35b911a1c70122a62c0b42112513ca23e"
+    }
+  }
 }
