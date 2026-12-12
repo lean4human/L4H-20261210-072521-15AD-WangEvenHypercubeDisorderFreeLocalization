@@ -24,6 +24,30 @@
           "value": "具有不等位置权重的不动态在指定自旋扇区中给出无无序局域化。这个猜想检验这种机制能否从低维显式例子推广到所有至少为四的偶数维。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension four is included, and all vertex subsets including the empty and full ones are included. Dimension two and odd dimensions lie outside the quantified conditions.",
+        "correspondence": {
+          "conclusion": "For each admissible dimension there exists a nonzero fixed point of the reduced step with unequal position weights at two vertices.",
+          "correspondence": "Taking the output coin component of Equation 4.4 gives the reduced step recorded in Target.lean. Unnormalized and normalized nonuniformity agree by the common positive rescaling of Corollary 4.4.",
+          "definitions": "The direction type has exactly the dimension many elements. Its finite subsets are the vertices, and the state gives a complex coin amplitude at each vertex and direction.",
+          "hypotheses": "The dimension is even and at least four. The coin is Grover, the spin is everywhere plus one, and the angle at each vertex is pi times its cardinality divided by the dimension.",
+          "reviewer": "site-review-Ju3knfkcSPMgGCYbXuINDGlBAfUfBTFrHJOHtqmxfNI",
+          "scope": "The frozen target states the fixed-point formulation in the second sentence of Conjecture 4.1. The original localization conclusion follows by the paper’s Corollary 4.4.",
+          "source_statement": "Ce Wang’s first arXiv version poses Conjecture 4.1 in Section 4.1 on page thirteen. Its second sentence asks for a fixed point with a nonuniform position distribution in each model specified in the first sentence."
+        },
+        "dependencies": "The target imports Mathlib for finite sums, complex arithmetic and parity. The paper supplies the model and its interpretation in Proposition 4.3 and Corollary 4.4. The pinned Trureturing theorem is cited separately in the solution.",
+        "domains": "Dimensions are natural numbers, vertices are finite subsets of the direction type, coin indices are directions, amplitudes are complex, and position weights are real.",
+        "evidence": {
+          "audit_sha256": "8c7dd4a2aebdacf277948b1b0de4319c328469786b3ba19f723dc40ba43cec00",
+          "owner_pull_request": 1,
+          "proposal_sha256": "02066baa88cdc3a26ae58079c0b2021b2dc75fac0bab12375c4a9f851a362b14"
+        },
+        "nonvacuity": "Dimension four meets both hypotheses and is illustrated by Proposition 4.5. Requiring unequal weights excludes the zero state and forces distinct comparison vertices.",
+        "preparer": "site-publication-831c54fb33485c4c6197ad9ae0f13c1858ee77a8",
+        "reviewer": "site-review-Ju3knfkcSPMgGCYbXuINDGlBAfUfBTFrHJOHtqmxfNI",
+        "source_sha256": "a8ae020c0411218f99dc0dd6253d5521b65679881ff443d0ab9b49ec9fee39f7",
+        "target_digest": "5a480c22d15a6c7d54768a8a25d59fb35b911a1c70122a62c0b42112513ca23e"
+      },
       "source": {
         "authors": [
           "Ce Wang"
@@ -34,7 +58,7 @@
         "revision": "831c54fb33485c4c6197ad9ae0f13c1858ee77a8",
         "sha256": "a8ae020c0411218f99dc0dd6253d5521b65679881ff443d0ab9b49ec9fee39f7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5a480c22d15a6c7d54768a8a25d59fb35b911a1c70122a62c0b42112513ca23e"
     }
   }
