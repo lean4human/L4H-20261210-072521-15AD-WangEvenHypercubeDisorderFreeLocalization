@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Four is included and so is six. Dimension two and all odd dimensions are outside the hypotheses.",
+      "clause": "even-dimensions",
+      "conclusion": "The existential fixed-state conclusion applies to every dimension satisfying these hypotheses.",
+      "definitions": "The source dimensions are integers bounded below by four, so Lean natural numbers encode exactly those admissible dimensions.",
+      "dependencies": "The binder, parity predicate and order relation use the standard natural-number definitions from Mathlib.",
+      "hypotheses": "The assumptions are parity and the inclusive lower bound of four. Both occur before the required witness.",
+      "nonvacuity": "Four is an even natural number at the lower bound, so the dimension hypotheses have a concrete instance.",
+      "quantifiers": "The dimension is universally quantified before the existential choice of a state, allowing that state to depend on the dimension.",
+      "scope_and_credit": "Ce Wang’s Conjecture 4.1 states this dimension range. His Propositions 4.5 and 4.6 treat dimensions four and six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty vertex and the full vertex are both elements of the vertex type, and the full range of coin directions is available at each.",
+      "clause": "vertices-and-amplitudes",
+      "conclusion": "The existential state has one complex amplitude for each vertex and direction pair, as in the paper’s position and coin coordinates.",
+      "definitions": "A coin direction is a member of Fin d. Finsets of that finite type represent all subsets of the direction set, which are exactly the source vertices.",
+      "dependencies": "The encoding uses Mathlib finite sets and complex numbers. Paper Section Three uses the subsets of the direction set as positions.",
+      "hypotheses": "The dimension is subject to the same two hypotheses, and the amplitude field is the complex numbers.",
+      "nonvacuity": "In each eligible dimension the empty vertex and direction zero give a valid coordinate, so the amplitude space is not empty.",
+      "quantifiers": "For each eligible dimension Lean asks for one complex-valued function defined on every vertex and every coin direction.",
+      "scope_and_credit": "The complex amplitude representation expresses the positional basis and coin coordinates of Ce Wang’s spin-sector model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty departure vertex has angle zero. Four and all higher admissible dimensions have a nonzero denominator.",
+      "clause": "coin-and-phase",
+      "conclusion": "The operator multiplies the selected Grover coin component by the prescribed phase, as in the source’s all-plus specialization.",
+      "definitions": "The Grover coin output is twice the mean of all coin amplitudes minus the amplitude in the selected direction. The phase is the complex exponential of negative imaginary unit times the coupling angle.",
+      "dependencies": "The coefficient uses the Grover coin given on page twelve. The spin-sector scalar appears in Equation 3.13 on page six.",
+      "hypotheses": "The coupling angle is pi times the departure vertex cardinality divided by the dimension. The constant spin plus one is absorbed in the exponent.",
+      "nonvacuity": "The spin choice is realized by assigning plus one at each vertex, and the angle and coin coefficient are defined for each admissible dimension.",
+      "quantifiers": "Every vertex in the chosen spin sector has spin plus one, and the coin and coupling are prescribed for each dimension.",
+      "scope_and_credit": "Conjecture 4.1 selects the all-plus sector and distance coupling introduced by Ce Wang immediately before Section 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Toggling the same direction twice returns the starting vertex, also when one endpoint is empty or full.",
+      "clause": "reduced-step",
+      "conclusion": "Expanding the paper’s coin vector equation component by component gives precisely the Lean expression, including the phase sign and subtraction.",
+      "definitions": "Toggling the output direction gives the unique departure vertex. The coin row in that direction selects the corresponding output coordinate.",
+      "dependencies": "Proposition 4.3 and Equation 4.4 specify the departure index. The preceding Grover coin formula on page twelve gives the component expression.",
+      "hypotheses": "The reduced step has the specified Grover coin and all-plus phase, evaluated at the departure vertex in every output component.",
+      "nonvacuity": "Every vertex and coin direction determines a valid departure vertex in the same cube, so each component of the function is defined.",
+      "quantifiers": "For every output vertex and direction, the reduced step assigns one output component and sums the input amplitudes over all coin directions.",
+      "scope_and_credit": "The fixed-point equation is evaluated using Ce Wang’s reduced walk. The choice of names for output and departure vertices is a relabeling of the formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero function satisfies the fixed equation but cannot serve as the required witness.",
+      "clause": "nonzero-fixed-state",
+      "conclusion": "The equality states that the same state has eigenvalue one, as required in the final sentence of Conjecture 4.1.",
+      "definitions": "A fixed point is a state equal to its image under the reduced step. Equality of the amplitude functions means equality at every vertex and coin direction.",
+      "dependencies": "The fixed equation uses the reduced operator of Proposition 4.3. Corollary 4.4 permits a nonzero witness before normalization.",
+      "hypotheses": "The witness must be nonzero and must use the all-plus Grover step for that dimension.",
+      "nonvacuity": "Ce Wang’s dimension-four example provides a nonzero fixed vector at an admissible dimension. The target asks for a witness throughout the range.",
+      "quantifiers": "One existential witness in each dimension supplies both the fixed-point equality and the unequal position weights.",
+      "scope_and_credit": "Ce Wang poses the fixed-point clause explicitly. The pinned Trureturing theorem proves the existential statement throughout the dimension range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal vertices could not meet the inequality, so the comparison itself guarantees that the witness vertices differ.",
+      "clause": "unequal-position-weights",
+      "conclusion": "The strict distinction between the two weights witnesses a nonconstant position marginal. Normalizing by the common positive factor preserves it.",
+      "definitions": "At each vertex the weight is the sum over all coin directions of the square of the complex modulus, which is the paper’s squared position projection norm.",
+      "dependencies": "Corollary 4.4 divides the position weights by the squared norm of the nonzero vector and infers disorder-free localization.",
+      "hypotheses": "The comparison uses the nonzero fixed state from the same existential clause. Its total squared norm is positive.",
+      "nonvacuity": "A fixed vector with unequal weights must have a positive weight somewhere. The paper exhibits this behavior in dimension four.",
+      "quantifiers": "There exist two vertices with unequal real position weights for the same nonzero fixed state chosen in that dimension.",
+      "scope_and_credit": "The target asks for the position-weight witness in Wang’s fixed-point formulation. The physical localization implication is already proved in his Corollary 4.4.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "02066baa88cdc3a26ae58079c0b2021b2dc75fac0bab12375c4a9f851a362b14",
+  "repository": "lean4human/L4H-20261210-072521-15AD-WangEvenHypercubeDisorderFreeLocalization",
+  "reviewer_operation": "site-review-Ju3knfkcSPMgGCYbXuINDGlBAfUfBTFrHJOHtqmxfNI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses account for the entire fixed-point formulation of Conjecture 4.1, including the universal even-dimension range, the position and coin coordinates, the fixed spin and coupling, the departure-indexed step, the nonzero fixed state and its unequal position weights. The paper explicitly asks for this fixed point. Corollary 4.4 passes from this witness to localization by a common positive normalization, while the frozen target states the fixed-point existence itself.",
+  "source_digest": "a8ae020c0411218f99dc0dd6253d5521b65679881ff443d0ab9b49ec9fee39f7",
+  "target_id": "proposition"
+}

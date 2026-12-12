@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every even integer $d\\ge 4$,",
+      "id": "even-dimensions",
+      "lean_fragment": "∀ d : ℕ, Even d → 4 ≤ d →\n    ∃ v : Finset (Fin d) → Fin d → ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $I_d=\\{0,\\ldots,d-1\\}$ and take the vertices of the $d$-dimensional hypercube to be the subsets of $I_d$.",
+      "id": "vertices-and-amplitudes",
+      "lean_fragment": "∃ v : Finset (Fin d) → Fin d → ℂ,\n      v ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the all-$+1$ spin sector, use the Grover coin with phase coupling $\\phi_\\sigma=\\pi|\\sigma|/d$ at vertex $\\sigma$.",
+      "id": "coin-and-phase",
+      "lean_fragment": "Complex.exp (-(Real.pi * σ.card / d) * Complex.I) *\n      ((2 / (d : ℂ)) * ∑ j, v σ j - v σ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an output vertex $\\tau$ and direction $k$, set $\\sigma=\\tau\\triangle\\{k\\}$, where $\\triangle$ denotes symmetric difference. The reduced step is\n\n\\[(W_d v)(\\tau,k)=e^{-i\\pi|\\sigma|/d}\\left(\\frac{2}{d}\\sum_{j\\in I_d}v(\\sigma,j)-v(\\sigma,k)\\right).\\]",
+      "id": "reduced-step",
+      "lean_fragment": "fun τ k =>\n    let σ := symmDiff τ {k}\n    Complex.exp (-(Real.pi * σ.card / d) * Complex.I) *\n      ((2 / (d : ℂ)) * ∑ j, v σ j - v σ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that there exists a nonzero amplitude array $v$ with $W_d v=v$ such that the position weights",
+      "id": "nonzero-fixed-state",
+      "lean_fragment": "∃ v : Finset (Fin d) → Fin d → ℂ,\n      v ≠ 0 ∧ wangGroverStep d v = v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[p_v(\\tau)=\\sum_{k\\in I_d}|v(\\tau,k)|^2.\\]\n\nare unequal at some two vertices. Normalizing $v$ divides all these weights by $\\|v\\|^2$ and gives a non-uniform position distribution.",
+      "id": "unequal-position-weights",
+      "lean_fragment": "∃ σ σ', (∑ k, ‖v σ k‖ ^ 2) ≠ ∑ k, ‖v σ' k‖ ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-831c54fb33485c4c6197ad9ae0f13c1858ee77a8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement specifies the walk by its action on complex amplitudes and asks for a nonzero fixed state with different weights at two vertices. Wang’s localization corollary interprets the normalized state, and the pinned Trureturing theorem proves the quantified fixed-point statement.",
+      "credit": "Ce Wang posed Conjecture 4.1 and presented constructions in dimensions four and six. His Corollary 4.4 derives disorder-free localization from a fixed point with unequal position weights. Trureturing proved the fixed-point statement for every even dimension from four onward.",
+      "motivation": "An eigenvalue-one state with unequal position weights gives a stationary nonuniform position distribution after normalization. Wang asks for such a state in each even dimension from four onward for the spin-coupled Grover walk.",
+      "statement": "For every even integer $d\\ge 4$, let $I_d=\\{0,\\ldots,d-1\\}$ and take the vertices of the $d$-dimensional hypercube to be the subsets of $I_d$. In the all-$+1$ spin sector, use the Grover coin with phase coupling $\\phi_\\sigma=\\pi|\\sigma|/d$ at vertex $\\sigma$.\n\nWrite $v(\\sigma,j)\\in\\mathbb{C}$ for the amplitude at vertex $\\sigma$ in coin direction $j$. For an output vertex $\\tau$ and direction $k$, set $\\sigma=\\tau\\triangle\\{k\\}$, where $\\triangle$ denotes symmetric difference. The reduced step is\n\n\\[(W_d v)(\\tau,k)=e^{-i\\pi|\\sigma|/d}\\left(\\frac{2}{d}\\sum_{j\\in I_d}v(\\sigma,j)-v(\\sigma,k)\\right).\\]\n\nShow that there exists a nonzero amplitude array $v$ with $W_d v=v$ such that the position weights\n\n\\[p_v(\\tau)=\\sum_{k\\in I_d}|v(\\tau,k)|^2.\\]\n\nare unequal at some two vertices. Normalizing $v$ divides all these weights by $\\|v\\|^2$ and gives a non-uniform position distribution.",
+      "title": "Wang’s Conjecture 4.1 on disorder-free localization in even-dimensional hypercubes"
+    },
+    "zh": {
+      "contribution": "Lean 用复振幅的逐分量更新定义约化演化，并要求存在一个非零不动状态，在两个顶点处的位置权重不同。原论文中的推论解释了该状态归一化后的局域化意义，Trureturing 的固定定理证明了这个全称不动点命题。",
+      "credit": "Ce Wang 提出了猜想四点一，并给出四维和六维的构造。他在推论四点四中由非均匀位置权重的不动点推出无无序局域化。Trureturing 证明了从四维起每个偶数维的不动点命题。",
+      "motivation": "位置权重不全相同的特征值为一的状态，归一化后给出静止的非均匀位置分布。Ce Wang在带自旋耦合的 Grover 量子游走中，询问从四维起的每个偶数维是否都存在这样的状态。",
+      "statement": "对每个满足 $d\\ge 4$ 的偶整数，令 $I_d=\\{0,\\ldots,d-1\\}$，以 $I_d$ 的各个子集作为 $d$ 维超立方体的顶点。在自旋全为 $+1$ 的扇区，取 Grover 币算子，并在顶点 $\\sigma$ 处取相位耦合 $\\phi_\\sigma=\\pi|\\sigma|/d$。\n\n记 $v(\\sigma,j)\\in\\mathbb{C}$ 为顶点 $\\sigma$ 处币方向 $j$ 的振幅。对输出顶点 $\\tau$ 和方向 $k$，令 $\\sigma=\\tau\\triangle\\{k\\}$，其中 $\\triangle$ 表示对称差。约化演化的一步为\n\n\\[(W_d v)(\\tau,k)=e^{-i\\pi|\\sigma|/d}\\left(\\frac{2}{d}\\sum_{j\\in I_d}v(\\sigma,j)-v(\\sigma,k)\\right).\\]\n\n证明存在非零振幅数组 $v$ 满足 $W_d v=v$，且位置权重\n\n\\[p_v(\\tau)=\\sum_{k\\in I_d}|v(\\tau,k)|^2.\\]\n\n在某两个顶点处取值不同。归一化 $v$ 将所有权重同除以 $\\|v\\|^2$，得到非均匀的位置分布。",
+      "title": "Wang 猜想 4.1：偶数维超立方体上的无无序局域化"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-072521-15AD-WangEvenHypercubeDisorderFreeLocalization",
+  "review_scope": {
+    "boundary_cases": "Dimension four is included, and all vertex subsets including the empty and full ones are included. Dimension two and odd dimensions lie outside the quantified conditions.",
+    "correspondence": {
+      "conclusion": "For each admissible dimension there exists a nonzero fixed point of the reduced step with unequal position weights at two vertices.",
+      "correspondence": "Taking the output coin component of Equation 4.4 gives the reduced step recorded in Target.lean. Unnormalized and normalized nonuniformity agree by the common positive rescaling of Corollary 4.4.",
+      "definitions": "The direction type has exactly the dimension many elements. Its finite subsets are the vertices, and the state gives a complex coin amplitude at each vertex and direction.",
+      "hypotheses": "The dimension is even and at least four. The coin is Grover, the spin is everywhere plus one, and the angle at each vertex is pi times its cardinality divided by the dimension.",
+      "reviewer": "site-review-Ju3knfkcSPMgGCYbXuINDGlBAfUfBTFrHJOHtqmxfNI",
+      "scope": "The frozen target states the fixed-point formulation in the second sentence of Conjecture 4.1. The original localization conclusion follows by the paper’s Corollary 4.4.",
+      "source_statement": "Ce Wang’s first arXiv version poses Conjecture 4.1 in Section 4.1 on page thirteen. Its second sentence asks for a fixed point with a nonuniform position distribution in each model specified in the first sentence."
+    },
+    "dependencies": "The target imports Mathlib for finite sums, complex arithmetic and parity. The paper supplies the model and its interpretation in Proposition 4.3 and Corollary 4.4. The pinned Trureturing theorem is cited separately in the solution.",
+    "domains": "Dimensions are natural numbers, vertices are finite subsets of the direction type, coin indices are directions, amplitudes are complex, and position weights are real.",
+    "nonvacuity": "Dimension four meets both hypotheses and is illustrated by Proposition 4.5. Requiring unequal weights excludes the zero state and forces distinct comparison vertices.",
+    "preparer": "site-publication-831c54fb33485c4c6197ad9ae0f13c1858ee77a8",
+    "reviewer": "site-review-Ju3knfkcSPMgGCYbXuINDGlBAfUfBTFrHJOHtqmxfNI",
+    "source_sha256": "a8ae020c0411218f99dc0dd6253d5521b65679881ff443d0ab9b49ec9fee39f7",
+    "target_digest": "5a480c22d15a6c7d54768a8a25d59fb35b911a1c70122a62c0b42112513ca23e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ce Wang"
+    ],
+    "locator": "§4.1, Conjecture 4.1, p. 13, fixed-point formulation in the second sentence. Proposition 4.3, equation (4.4), and Corollary 4.4, p. 11. Grover coin and coupling, p. 12.",
+    "path": "README.md",
+    "prior_credit": "Ce Wang gives the d = 4 and d = 6 cases in Propositions 4.5 and 4.6. TrureTuring’s pinned theorem SpinCoupledEvenHypercubeGroverFixedPoint.result establishes the full quantified fixed-point statement. Corollary 4.4 of Wang’s paper derives disorder-free localization from this statement at each such dimension.",
+    "revision": "831c54fb33485c4c6197ad9ae0f13c1858ee77a8",
+    "sha256": "a8ae020c0411218f99dc0dd6253d5521b65679881ff443d0ab9b49ec9fee39f7"
+  },
+  "source_digest": "a8ae020c0411218f99dc0dd6253d5521b65679881ff443d0ab9b49ec9fee39f7",
+  "sources": {
+    "README.md": {
+      "sha256": "a8ae020c0411218f99dc0dd6253d5521b65679881ff443d0ab9b49ec9fee39f7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Finset\n\nnoncomputable def wangGroverStep (d : ℕ) (v : Finset (Fin d) → Fin d → ℂ) :\n    Finset (Fin d) → Fin d → ℂ :=\n  fun τ k =>\n    let σ := symmDiff τ {k}\n    Complex.exp (-(Real.pi * σ.card / d) * Complex.I) *\n      ((2 / (d : ℂ)) * ∑ j, v σ j - v σ k)\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, Even d → 4 ≤ d →\n    ∃ v : Finset (Fin d) → Fin d → ℂ,\n      v ≠ 0 ∧ wangGroverStep d v = v ∧\n        ∃ σ σ', (∑ k, ‖v σ k‖ ^ 2) ≠ ∑ k, ‖v σ' k‖ ^ 2\n",
+    "state": "preparing",
+    "target_digest": "5a480c22d15a6c7d54768a8a25d59fb35b911a1c70122a62c0b42112513ca23e"
+  },
+  "target_id": "proposition"
+}
